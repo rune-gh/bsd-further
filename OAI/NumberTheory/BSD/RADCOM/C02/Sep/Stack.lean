@@ -132,7 +132,7 @@ private lemma hub_blocks (x : ∀ i, QBox (A i) (F i)) (J : ℝ) :
     · exact congrArg Sigma.fst ((rel.2 0 rfl).1 rfl)
     · exact congrArg Sigma.fst ((rel.2 f.z rfl).2 rfl)
   change f.price.score (g.place 1 (hub J)) (g.s ∘ Prod.snd) g.tensor = _
-  rw [← total, Price.score_direct _ (sep_place g J) (score_place g J)
+  rw [← total, Price.score_direct _ (score_place g J)
     (Finset.insert_nonempty ..) supp T sep]
   refine congrArg (soft _) (funext fun i => ?_)
   unfold Price.hubPrice

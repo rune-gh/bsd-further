@@ -85,7 +85,7 @@ lemma mass_direct [Quiet T] [Fintype I] {F : Feat K} {u : Finset Site}
   rw [← mass_soft pos]
   congr 2
   let g (i : I) (x : (F.fin t).X) := f i x
-  have e := P.score_direct (F.fin t).sep (F.fin t).hs hu
+  have e := P.score_direct (F.fin t).hs hu
     (fun _ ⟨_, _, n⟩ => loc ⟨_, _, n⟩) g
     (fun a ha i j x y => sep a ha i j x y)
   rw [show T.c = 0 from ite_eq_right Quiet.ultra, add_zero,

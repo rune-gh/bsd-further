@@ -47,7 +47,7 @@ lemma score_mounted {G F : Feat K} [Finite G.X] [Finite F.X]
     G.score P ≤ F.score P := by
   let u := hullBox F.v (Set.range f)
   suffices G.score P = (F.set (u.indicator F.val)).score P from
-    this.trans_le (P.score_box F.sep F.hs _ (box_hullBox _ _))
+    this.trans_le (P.score_box _ (box_hullBox _ _))
   refine score_match P id f ⟨h.rel, fun x _ => ⟨x, rfl⟩, ?_, ?_, h.score⟩
   · intro x hx
     change u.indicator F.val x ≠ 0 at hx
@@ -117,7 +117,7 @@ lemma sale_match {F G : Feat K} {I : Type} (f : I → F.X) (g : I → G.X)
   (sale_match_le P f g h).antisymm (sale_match_le P g f h.symm)
 
 lemma sale_one : sale P 1 = 0 := by
-  have e := P.score_delta (1 : Feat K).sep (1 : Feat K).hs (1 : Feat K).val ()
+  have e := P.score_delta (1 : Feat K).v (1 : Feat K).s (1 : Feat K).val ()
     fun _ h => (h rfl).elim
   rw [sale_finite, Feature.score, e]
   change costEmb (T.scalar 1 + (↑(0 : ℝ))) = 0
@@ -128,7 +128,7 @@ lemma sale_shift (F : Feat K) (c : ℝ) :
   rw [sale_eq, sale_eq, iSup_add_ereal]
   refine iSup_congr fun t => ?_
   rw [← costEmb_coe, ← costEmb_add]
-  exact congrArg _ (P.score_shift (F.fin t).sep (F.fin t).hs c (F.fin t).val)
+  exact congrArg _ (P.score_shift (F.fin t).hs c (F.fin t).val)
 
 /-- Forget site information after restricting to a box of surviving inputs. -/
 lemma sale_select [Quiet T] {F G : Feat K} (f : G.X → F.X)
@@ -150,7 +150,7 @@ lemma sale_select [Quiet T] {F G : Feat K} (f : G.X → F.X)
   rw [Feature.score, he]
   refine ((P.flux_ultra Quiet.ultra ha).score ((G.fin t).hs.mono ha) _).trans ?_
   rw [WithBot.coe_zero, add_zero]
-  exact (P.score_le (H.fin b).sep ((G.fin t).hs.mono ha) (H.fin b).hs _
+  exact (P.score_le ((G.fin t).hs.mono ha) (H.fin b).hs _
     (c := 0) fun x hx => (s x.val hx).trans (add_zero _).ge).trans (add_zero _).le
 
 end OAI.NumberTheory.HeckeWeil.Prism.SaleProof

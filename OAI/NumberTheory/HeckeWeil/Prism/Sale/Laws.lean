@@ -15,7 +15,7 @@ variable {K : Type} [Field K] {T : Tariff K} (P : Price Site T)
 
 lemma score_mul (F G : Feat K) [Finite F.X] [Finite G.X] :
     (F * G).score P = F.score P + G.score P :=
-  P.score_tmul F.sep F.hs G.sep G.hs F.val G.val
+  P.score_tmul F.hs G.hs F.val G.val
 
 lemma sale_mul (F G : Feat K) : sale P (F * G) = sale P F + sale P G := by
   apply le_antisymm
