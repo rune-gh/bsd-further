@@ -43,11 +43,6 @@ lemma gate_mark (x : Bool → ℝ) :
     (gate R a b u v).Score (fun p => x p.1) :=
   .site a fun _ _ h => congrArg x ((Prod.mk.inj (h.1.1.1 rfl)).1)
 
-omit [Fintype R] in
-lemma gate_sep : (gate R a b u v).Separates :=
-  fun _ _ h => Prod.ext ((Prod.mk.inj ((h a).1.1.1 rfl)).1)
-    (Prod.ext ((Prod.mk.inj ((h a).1.1.1 rfl)).2) ((h b).1.1.2 rfl))
-
 def plug {R : Type} (p : Bool × Bool × R × R) : Pin R × Pin R :=
   ((p.1, p.2.2), (p.2.1, if p.1 = p.2.1 then p.2.2.1 else p.2.2.2,
     if p.1 = p.2.1 then p.2.2.2 else p.2.2.1))
@@ -182,7 +177,7 @@ lemma gate_upper (a b u v : Site) (x : Bool → ℝ) :
     by_contra hn
     simp at hn
     exact h (by simp [gate, hn])
-  have h := f.price.score_sum_le (gate_sep R) (gate_mark R x)
+  have h := f.price.score_sum_le (gate_mark R x)
     (Finset.insert_nonempty _ _) supp (part R)
   have he : ∑ i, part R i = fun _ => 1 := by
     funext p

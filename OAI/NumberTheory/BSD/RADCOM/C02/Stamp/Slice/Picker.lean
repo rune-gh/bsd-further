@@ -78,8 +78,7 @@ private lemma pick_one {C : Tariff K} (na : ¬ C.arch)
     simp [A, Gen.tensor, show w x.2 = (k:ℕ) from rfl,
       ← Fin.ext_iff]
   have hs : V.Score (g.s ∘ Prod.snd) := ((D.asGen g).hs.map _)
-  have hv : V.Separates := ((D.view_sep L).prod g.sep).map _
-  have h := P.score_sum_le hv hs (Finset.insert_nonempty ..) hu A
+  have h := P.score_sum_le hs (Finset.insert_nonempty ..) hu A
   rw [eqn, show C.c = 0 from ite_eq_right na, add_zero, mul_zero, zero_mul, WithBot.coe_zero,
     add_zero] at h
   obtain ⟨k,hk⟩ := Finite.exists_max fun k : Fin (N+1) => P.score V (g.s ∘ Prod.snd) (A k)

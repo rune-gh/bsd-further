@@ -218,10 +218,10 @@ lemma ask_tiny_bound (g : Gen K Unit)
       rw [(bin x).resolve_left hx]
       simp
   constructor
-  · have p := P.score_move g.sep g.hs f z (g.T ())
+  · have p := P.score_move g.hs f z (g.T ())
     rw [zero, Hand.fee_le_iff, zero_add] at p
     exact (WithBot.coe_le_coe.mpr (neg_le_neg (le_max_left ..))).trans p
-  · have p := P.score_move g.sep g.hs z f (g.T ())
+  · have p := P.score_move g.hs z f (g.T ())
     rw [zero, zero_add] at p
     exact p.trans (WithBot.coe_le_coe.mpr (le_max_right ..))
 

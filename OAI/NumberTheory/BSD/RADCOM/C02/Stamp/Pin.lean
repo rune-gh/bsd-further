@@ -60,12 +60,11 @@ lemma ask_iso {g h : Gen K Unit} {e} (he : g.Iso h e) :
 
 lemma ask_shift (g : Gen K Unit) (c : ℝ) :
     ask P (g.shift c) = ask P g + ↑c :=
-  P.score_shift (g.sep.map _) (g.hs.map _) _ _
+  P.score_shift (g.hs.map _) _ _
 
 lemma ask_prod (g h : Gen K Unit) :
     ask P ((g.prod h).rows (fun _ => ((),()))) = ask P g + ask P h := by
-  have H := P.score_tmul (g.sep.map (cloud 1)) (g.hs.map _) (h.sep.map (cloud 1))
-    (h.hs.map _) (g.T ()) (h.T ())
+  have H := P.score_tmul (g.hs.map (cloud 1)) (h.hs.map (cloud 1)) (g.T ()) (h.T ())
   rw [← View.map_prod] at H
   exact H
 

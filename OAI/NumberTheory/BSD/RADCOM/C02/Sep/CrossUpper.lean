@@ -67,7 +67,7 @@ private lemma two_branch (r : Routes g) {u : Finset Site} (hu : u.Nonempty)
   refine (Law.vol_le_hub _ _ r.full J).trans ?_
   rw [Tariff.cold_c, add_zero, sub_le_iff_le_add, ← WithBot.coe_le_coe, f.price_real r.full,
     Price.hubPrice, he]
-  refine (Price.score_sum_le _ (sep_place ..) (score_place ..) hu supp _).trans ?_
+  refine (Price.score_sum_le _ (score_place ..) hu supp _).trans ?_
   rw [Tariff.cold_c, add_zero, mul_zero, zero_mul, WithBot.coe_zero, add_zero]
   simp_rw [ht]
   rw [OAI.NumberTheory.ExtendedRiemannHypothesis.soft_add_const, soft_real hw, ← WithBot.coe_add]

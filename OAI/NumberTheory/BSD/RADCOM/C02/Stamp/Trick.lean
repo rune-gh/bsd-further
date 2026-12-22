@@ -61,7 +61,7 @@ lemma pin_socket_bound (na : ¬ C.arch) (P : Price Site C)
   rw [← push, ← P.sc_comap (d.hs.map _)]
   have h := (P.flux_ultra na le).score (p.hs.map _) U
   rw [WithBot.coe_zero,add_zero] at h
-  exact h.trans (P.score_box (p.sep.map _) (p.hs.map _) _ box)
+  exact h.trans (P.score_box _ box)
 
 @[instance_reducible]
 def openRow (g : Gen K R) := socket (View.separates_atom 0 R) g

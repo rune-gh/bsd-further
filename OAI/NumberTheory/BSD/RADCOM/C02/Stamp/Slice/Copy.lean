@@ -61,8 +61,7 @@ lemma cheaper_slice {C : Tariff K} (_na : ¬ C.arch)
   let f := fun p : z.X × g.X => if w p.2 = k then (0:ℝ) else 1
   have hf : (z.view.prod g.view).Score f := .site 0 (by
     intro x y h; simp [f,hw h.2])
-  refine P.score_face ((z.sep.prod g.sep).map _)
-    ((z.hs.prod g.hs).map _) (hf.map _) ?_ ?_
+  refine P.score_face ((z.hs.prod g.hs).map _) (hf.map _) ?_ ?_
   · intro x _; unfold f; split <;> norm_num
   · intro x
     change (∑ᶠ r, z.T r x.1 * (if w x.2 = k then g.T r x.2 else 0)) = _
