@@ -157,8 +157,7 @@ private lemma obtain_stage :
 private lemma w_triangle (f : Sep.Fare)
     [Finite A] [Nonempty A] [Finite E] [Finite F] [Finite G]
     (hx : x.Full) (hy : y.Full) : f.w (target x y z) ≤ f.w (source x y z) := by
-  have hs : (source x y z).Full := (hx.tag y).plus (hy.tag z)
-  rw [← f.w_mix hs (shear A)]
+  rw [← f.w_mix (x := source x y z) (shear A)]
   refine le_trans ?_ (f.w_pass (stage_full hx hy) _ obtain_stage)
   refine f.w_face (stage_full hx hy) (Sum.elim (fun _ => 1) (fun _ => 0))
     (Sum.elim (fun _ => 1) (fun _ => 0)) ?_ ?_ ((hx.tag z).plus hy)
@@ -211,9 +210,9 @@ lemma gain_shift (hx : x.Full) (y : QBox A F) (s : ℝ) :
   ring
 
 omit [Nonempty A] in
-lemma gain_mix (hx : x.Full) (y : QBox A F) (g : (A → ℚ) ≃ₗ[ℚ] (A → ℚ)) :
+lemma gain_mix (x : QBox A E) (y : QBox A F) (g : (A → ℚ) ≃ₗ[ℚ] (A → ℚ)) :
     f.gain (x.mix g) (y.mix g) = f.gain x y := by
-  rw [gain, gain, ← f.w_iso (x.iso_tag_mix ..), w_mix _ (hx.tag _), w_mix _ hx]
+  rw [gain, gain, ← f.w_iso (x.iso_tag_mix ..), w_mix, w_mix]
 
 lemma w_from_tag {w : QBox A G} (hw : w.Full)
     (p : (E → ℚ) →ₗ[ℚ] (G → ℚ)) (q : (F → ℚ) →ₗ[ℚ] (G → ℚ))

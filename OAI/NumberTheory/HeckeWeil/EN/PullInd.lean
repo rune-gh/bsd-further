@@ -69,7 +69,7 @@ lemma ind_pullObj (hf : Quasi f) (U : Obj (Em G B)) :
   have hx := pull_cap hf zero_le_one (cap_ind U)
   refine ind_of_scale_inf hx (fun t ht ht' => ?_)
   have s : pull 0 f (ind U) ⊔ anchor t = shift (dil (1 - t) (pull 0 f (ind U))) t := by
-    rw [pull_raise hf ht, ← pull_dil hf, shift_pull hf, zero_add, ← dil_ind_sup U ht ht',
+    rw [pull_raise hf ht, ← pull_dil hf, shift_pull hf, zero_add, ← dil_ind_sup U ht,
       pull_sup hf, dil_one, pull_anchor hf, sup_eq_left.mpr (pull_lower hf ..)]
   symm
   refine eq_of_len (le_inf ?_ (by simpa using (hx.dil ht).2)) ?_

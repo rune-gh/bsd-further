@@ -137,7 +137,7 @@ theorem sum_back (f : ℤˢ → G.R) (l : Legal f) :
     (fun i => by rw [mark_turn])
   intro i; standardize; simp
 
-theorem head_span (x y : ℝˢ) (_a : -(R.r:ℝˢ) ≤ x) (b : x ≤ R.r)
+theorem head_span (x y : ℝˢ) (b : x ≤ R.r)
     (c : -(R.r:ℝˢ) ≤ y) (d : y ≤ R.r) :
     max (R.head R.r x - R.head R.r y) 0 - max (R.head (-R.r) x - R.head (-R.r) y) 0 =
       max (x-y) 0 := by
@@ -149,8 +149,8 @@ theorem over (h : X.ZBox R.r) (k : Y.ZBox R.r) :
   have t := R.telescope (fun j => (X.bend (R.head j)).over (Y.bend (R.head j))) (by legal)
   refine Eq.trans ?_ (t.trans ?_)
   · pilot E; intro w; stage (X w) (Y w) [h w,k w]
-    push_cast; rintro x y _ _ ⟨_,a,b⟩ ⟨_,c,d⟩
-    exact (R.head_span x y a b c d).symm
+    push_cast; rintro x y _ _ ⟨_,_,b⟩ ⟨_,c,d⟩
+    exact (R.head_span x y b c d).symm
   · focus_sum; intro i; pilot E; intro w; stage (X w) (Y w) [h w,k w]
     rintro x y _ _ ⟨a,_⟩ ⟨b,_⟩
     dsimp [head]

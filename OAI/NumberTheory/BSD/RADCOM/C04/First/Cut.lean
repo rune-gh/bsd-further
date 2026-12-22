@@ -29,8 +29,7 @@ lemma pcut_top (d : Dim T.M) (p) (h : w ≤ s) : T.pcut d p s w = ⊤ := by
     exact (T.subsingleton_L d le_rfl).allEq ..
   · rw [pcut, ite_eq_right h.not_ge]
 
-lemma comap_rad_pcut (d : Dim T.M) (p) (hs : 0 ≤ s) (ht : 0 ≤ t)
-    (_hu : 0 ≤ u) (hw : u+s = w) :
+lemma comap_rad_pcut (d : Dim T.M) (p) (hs : 0 ≤ s) (ht : 0 ≤ t) (hw : u+s = w) :
     (T.rad d p s w u).comap (T.pcut d p t u) = T.pcut d p (s+t) w := by
   rcases le_total u t with h|h
   · rw [T.pcut_top d p h, T.pcut_top d p (by linarith), Pull.comap_top]
@@ -47,7 +46,7 @@ lemma pcut_mono (d : Dim T.M) (p) (w) (hs : 0 ≤ s) (hst : s ≤ t) :
   · rw [T.pcut_top d p (h.trans hst)]
     exact le_top
   · obtain ⟨a,ha,rfl⟩ := exists_nonneg_add_of_le hst
-    rw [← T.comap_rad_pcut d p hs ha (sub_nonneg.mpr h) (sub_add_cancel ..),
+    rw [← T.comap_rad_pcut d p hs ha (sub_add_cancel ..),
       T.pcut_kernel d p (sub_nonneg.mpr h) (sub_add_cancel ..)]
     exact Pull.ker_le ..
 
@@ -98,7 +97,7 @@ variable [Drawing T]
 lemma map_rad_pcut (d : Dim T.M) (p) (hs : 0 ≤ s) (ht : 0 ≤ t)
     (hu : 0 ≤ u) (hw : u+s = w) :
     (T.rad d p s w u).map (T.pcut d p (s+t) w) = T.pcut d p t u := by
-  rw [← T.comap_rad_pcut d p hs ht hu hw, (T.epi_rad d p hs hu hw.le).map_comap]
+  rw [← T.comap_rad_pcut d p hs ht hw, (T.epi_rad d p hs hu hw.le).map_comap]
 
 lemma len_pcut (d : Dim T.M) (p) (hs : 0 ≤ s) (hw : 0 ≤ w) :
     len (T.pcut d p s w) = T.factor d * min s w := by

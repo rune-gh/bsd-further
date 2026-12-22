@@ -333,8 +333,8 @@ variable (f : Fare)
 private lemma gain_outer_mix {A E : Type} [Fintype A] [Nonempty A] [Finite E]
     (x : QBox A E) (g : (A → ℚ) ≃ₗ[ℚ] (A → ℚ)) :
     f.gain (outer A) (x.mix g) ≤ f.gain (outer A) x := by
-  rw [← gain_mix _ (full_outer _) _ g.symm, mix_cancel, gain, gain,
-    w_mix _ (full_outer _)]
+  rw [← gain_mix _ (outer A) _ g.symm, mix_cancel, gain, gain,
+    w_mix (x := outer A)]
   obtain ⟨p,hp⟩ := pass_outer g.symm
   exact sub_le_sub_right (f.w_tag_pass ((full_outer A).mix _) p .id hp le_rfl) _
 

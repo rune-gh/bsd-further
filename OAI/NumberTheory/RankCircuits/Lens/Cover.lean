@@ -43,7 +43,7 @@ private theorem cuts (P : ℝ → ℝ → Prop) (self : ∀ x, P x x)
 private def cap (F : ℝ → ℝ) (a b x : ℝ) := F (min b (max a x))
 
 private theorem cap_step (F : ℝ → ℝ) {x y q a b : ℝ} (xq : x < q) (qy : q < y)
-    (_ab : a ≤ b) (ha : a ≤ x ∨ y ≤ a) (hb : b ≤ x ∨ y ≤ b) :
+    (ha : a ≤ x ∨ y ≤ a) (hb : b ≤ x ∨ y ≤ b) :
     cap F a b y - cap F a b x = if a ≤ q ∧ q ≤ b then F y - F x else 0 := by
   unfold cap
   split
@@ -89,13 +89,13 @@ private theorem finite {ι : Type} (S : Finset ι) (a b w : ι → ℝ) (F : ℝ
   have step : G y - G x = (∑ i ∈ S with a i ≤ q ∧ q ≤ b i, w i) * (F y - F x) := by
     rw [gap, Finset.sum_mul, Finset.sum_filter]
     refine Finset.sum_congr rfl fun i h => ?_
-    rw [cap_step F xq qy (ok i h).2.1
+    rw [cap_step F xq qy
       (safe (a i) (by simp; exact .inr (.inr (.inl ⟨i,h,rfl⟩))))
       (safe (b i) (by simp; exact .inr (.inr (.inr ⟨i,h,rfl⟩))))]
     split <;> simp
   have sc := safe c (by simp)
   have sd := safe d (by simp)
-  rw [step, cap_step F xq qy cd sc sd]
+  rw [step, cap_step F xq qy sc sd]
   refine ⟨?_, mul_le_mul_of_nonneg_right (high q (by cash) (by cash)) pos⟩
   split
   · exact mul_le_mul_of_nonneg_right (low q (by cash) (by cash)) pos

@@ -48,7 +48,7 @@ theorem mute_loss (μ : Mix G I) {S : Set V.Aut} (mute : ∀ i ∈ μ.supp, Loss
 
 theorem loss_zero : loss 0 f h = 0 := by
   ext; rw [loss_apply]
-  exact zero_eval (by legal)
+  exact zero_eval
 
 theorem loss_atom (i : I) : (atom i).loss f h = f i := by
   ext; rw [loss_apply]

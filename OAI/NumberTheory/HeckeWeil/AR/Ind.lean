@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
@@ -73,7 +74,7 @@ lemma dil_ind_inf (U : Obj X) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) :
   simp only [cut_dil_ind, cut_anchor]
   split_ifs <;> simp <;> linarith
 
-lemma dil_ind_sup (U : Obj X) {s t : ℝ} (hs : 0 ≤ s) (_hst : s ≤ t) :
+lemma dil_ind_sup (U : Obj X) {s t : ℝ} (hs : 0 ≤ s) :
     dil t (ind U) ⊔ anchor s = shift (dil (t - s) (ind U)) s := by
   apply sup_of_cut
   intro u
@@ -83,7 +84,7 @@ lemma dil_ind_sup (U : Obj X) {s t : ℝ} (hs : 0 ≤ s) (_hst : s ≤ t) :
 lemma ind_size_sq (U : Obj X) : size (ind U) ^ 2 = len U := by
   have h12 : (1 : ℝ) ≤ 2 := by norm_num
   have h := size_sq_sort (dil 2 (ind U)) (anchor 1)
-  rw [dil_ind_inf _ zero_le_one h12, dil_ind_sup _ zero_le_one h12,
+  rw [dil_ind_inf _ zero_le_one h12, dil_ind_sup _ zero_le_one,
     show (2 : ℝ) - 1 = 1 by norm_num, dil_one, size_sq_shift, ind_len, size_sq_anchor,
     size_dil (by norm_num)] at h
   linarith

@@ -82,7 +82,7 @@ variable (f : Fare)
 section
 variable [Finite A] [Finite E] {x : QBox A E}
 
-lemma w_mix (_hx : x.Full) (g : (A → ℚ) ≃ₗ[ℚ] (A → ℚ)) :
+lemma w_mix (g : (A → ℚ) ≃ₗ[ℚ] (A → ℚ)) :
     f.w (x.mix g) = f.w x := by
   let := Fintype.ofFinite A
   have h := Law.vol_left f.law 1 (x.plant f.z) (QBox.mix_det g).ne_zero

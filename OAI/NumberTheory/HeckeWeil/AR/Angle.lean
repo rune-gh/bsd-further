@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.HeckeWeil.AR.AngleAPI
@@ -86,7 +87,7 @@ lemma OrderedSolar.isSpec : IsSpec (specialize R) where
   inf_anchor U s t hs hst := by
     rw [specialize, specialize, ← hR.inf_anchor, dil_ind_inf U hs hst]
   sup_anchor U s t hs hst := by
-    rw [specialize, specialize, ← hR.sup_anchor, dil_ind_sup U hs hst, hR.shift]
+    rw [specialize, specialize, ← hR.sup_anchor, dil_ind_sup U hs, hR.shift]
 
 /-- Using the meet of specializations as reference, the charge loss gives the defect. -/
 lemma OrderedSolar.defect_eq_charge (U V : Obj X) {t : ℝ} (ht : 0 ≤ t) :

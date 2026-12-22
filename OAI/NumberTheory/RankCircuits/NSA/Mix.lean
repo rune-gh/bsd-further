@@ -99,7 +99,7 @@ instance : Add (Mix G I) :=
 
 @[legal] theorem legal_add : Legal (· + · : Mix G I → _ → _) := by legal
 
-theorem zero_eval {f : I → G.R} (_hf : Legal f) : eval 0 f = 0 := by
+theorem zero_eval {f : I → G.R} : eval 0 f = 0 := by
   have e := reval_approx_on (0 : Mix G I).raw (f := f) (g := fun _ => 0)
     (by legal) (by
       change ∀ i ∈ HMeasure.supp (0 : HMeasure I), _

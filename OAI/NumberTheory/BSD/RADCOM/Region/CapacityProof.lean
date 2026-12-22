@@ -278,7 +278,7 @@ theorem eventually_le_padding
 
 theorem tstrict_mono_cost
     {ι : Type} {I C D W : HMat ι}
-    (_h : I.IsCost C) (k : I.IsCost D) (hle : C.mat.RowLE D.mat) (hp : I.TStrict C W)
+    (k : I.IsCost D) (hle : C.mat.RowLE D.mat) (hp : I.TStrict C W)
     : I.TStrict D W := by
   obtain ⟨s, hs⟩ := hp
   obtain ⟨t, -, ht⟩ := exists_le_smul_of_rowLE (A := s • C) k.nonneg (hle.smul s)
@@ -291,7 +291,7 @@ theorem capacity_pos_mono_cost
   have hs := (isCost_zero h.ref_nonneg).tcompress_rowLE W
   rw [← capacity_compress h W, capacity_pos h hs] at hp
   rw [← capacity_compress k W, capacity_pos k hs]
-  exact tstrict_mono_cost h k hle hp
+  exact tstrict_mono_cost k hle hp
 
 theorem capacity_mono_tle {ι : Type} {I C W Z : HMat ι} (h : I.IsCost C) (hle : C.TLe W Z)
     : I.capacity C W ≤ I.capacity C Z := by
