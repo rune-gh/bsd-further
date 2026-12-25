@@ -122,7 +122,7 @@ public lemma probeLoss_width [Finite ι] (B : Edges ι Packet)
   suffices h' : -S.probeLoss B (k+(l-k)) p t ≤ -S.probeLoss B k p t + ∑ _ : ι, (0:ℝ) by
     simpa using h'
   refine many_steps (fun k => -S.probeLoss B k p t) _ _ (fun w i => ?_) _
-  have hi := Laws.projectTwo (S := S) B w i p ((sub_nonneg.mpr h) i) le_rfl ht
+  have hi := Laws.projectTwo (S := S) B w i p ((sub_nonneg.mpr h) i) ht
   rw [sub_zero, S.v_aug_zero_width, mul_zero, add_zero] at hi
   unfold probeLoss
   linarith only [hi]

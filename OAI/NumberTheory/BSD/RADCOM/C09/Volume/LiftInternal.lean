@@ -56,7 +56,7 @@ lemma residue_block (B : Edges ι Packet) (C : Edges κ Packet)
   simp [residue, compensated, he, Edges.fee_block_inl]
 
 private lemma of_recovery
-      (D : HMat (ι ⊕ κ)) (hD : ∀ i, 0 < widths a D i)
+      (D : HMat (ι ⊕ κ))
       (A : Edges ι Packet) (d : ι → ℝ) (hd : A.fee ≤ d)
       (x : QCol (ι ⊕ κ)) {b t : ℝ} (hb : 0 ≤ b) (ht : b ≤ t)
       {l : Filter α} [l.NeBot] {r : ι ⊕ κ → ℕ}
@@ -78,12 +78,9 @@ private lemma of_recovery
   rw [add_zero, add_zero] at hy
   refine le_of_tendsto_of_tendsto
     (((h.probe hp t).vol0 S).sub (h'.probe_vol hp t S B)) hy ?_
-  have hk : ∀ᶠ n in l, ∀ i, 0 < k n i :=
-    eventually_all.mpr fun i =>
-      (tendsto_pi_nhds.mp (h.tendsto_widths S.pos) i).eventually (lt_mem_nhds (hD i))
-  filter_upwards [hk] with n hn
+  filter_upwards with n
   rw [add_comm B (R n)]
-  exact Laws.internal _ _ hn _ _ hd _ hb ht
+  exact Laws.internal _ _ _ _ hd _ hb ht
 
 end
 
@@ -100,7 +97,7 @@ private lemma two_ranks (ι κ : Type) [Finite ι] [Finite κ] :
   · exact Nat.succ_lt_succ ((hv j).trans_le (Nat.le_add_left ..))
 
 lemma center_internal {ι κ : Type} [Finite ι] [Finite κ]
-      (D : HMat (ι ⊕ κ)) (hD : ∀ i, 0 < widths a D i)
+      (D : HMat (ι ⊕ κ))
       (A : Edges ι Packet) (d : ι → ℝ) (hd : A.fee ≤ d)
       (x : QCol (ι ⊕ κ)) {b t : ℝ} (hb : 0 ≤ b) (ht : b ≤ t)
       (hzero : S.center 0 (D.lr.aug x.bot (b/a)) = 0) :
@@ -150,7 +147,7 @@ lemma center_internal {ι κ : Type} [Finite ι] [Finite κ]
     obtain ⟨i,hi⟩ := (mem_curry_iff.mp e).exists
     obtain ⟨j,hj⟩ := hi.exists
     exact hj
-  refine of_recovery S D hD A d hd x hb ht (fun _ => Nat.zero_le _) h hp' ?_
+  refine of_recovery S D A d hd x hb ht (fun _ => Nat.zero_le _) h hp' ?_
   simp_rw [residue_block]
   intro s hs'
   rw [mem_map, mem_curry_iff]

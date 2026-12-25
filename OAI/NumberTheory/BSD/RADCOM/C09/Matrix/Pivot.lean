@@ -99,7 +99,6 @@ private theorem rate_internal (D D' : HMat (I ⊕ J)) (B : Edges I Packet)
     (d : I → ℝ) (hd : B.fee ≤ d) (he : D' = D + wdiag a (Sum.elim d 0))
     (x : QCol (I ⊕ J)) {b : ℝ} (hb : 0 ≤ b)
     (hz : S.center 0 (D.lr.aug x.bot (b/a)) = 0)
-    (hw : ∀ i, 0 < widths a D' i)
     (hp : 0 ≤ D'.aug x (b/a)) :
     S.rate (B.block 0 0) D x = b * S.center (B.block 0 0) D := by
   have hz' : S.center ((B.block 0 0).aug 0) (D.aug x (b/a)) = 0 := by
@@ -116,7 +115,7 @@ private theorem rate_internal (D D' : HMat (I ⊕ J)) (B : Edges I Packet)
       exact hz
     apply le_of_tendsto (S.tendsto_loss _ _ _)
     filter_upwards [eventually_ge_atTop b] with t ht
-    have g := S.center_internal D' hw B d hd x hb ht hz''
+    have g := S.center_internal D' B d hd x hb ht hz''
     dsimp only at g
     rw [show D' - wdiag a (Sum.elim d 0) = D by rw [he, add_sub_cancel_right]] at g
     have s := S.sat_nonneg hp (.inr ())
@@ -146,7 +145,7 @@ private theorem exists_diagonal_majorant (D : HMat I) (f : I → ℝ) :
         (le_max_right r (‖D‖+1)) (zero_le_one (α := HMat I))
 
 theorem rate_pivot (D : HMat I) (B : Edges I Packet)
-    (x : QCol (I ⊕ J)) (hx : x.bot = onesCol J)
+    (x : QCol (I ⊕ J))
     (hj : Nat.card J = a) {u : ℝ} (hu : 0 < u) :
     S.rate (B.block 0 0) (D.block 0 0 + u • x.cov) x =
       (a * u⁻¹) * S.center (B.block 0 0) (D.block 0 0 + u • x.cov) := by
@@ -156,20 +155,11 @@ theorem rate_pivot (D : HMat I) (B : Edges I Packet)
   have lr (A : HMat I) : (A.block 0 0 + u • x.cov).lr = u • x.bot.cov := by hblock
   have hblock : 0 ≤ D'.block 0 (0 : HMat J) := by
     rw [HMat.block_nonneg_iff hp, HMat.schur_zero]
-  refine S.rate_internal _ (D'.block 0 0 + u • x.cov) B d hd ?_ x (by positivity) ?_ ?_ ?_
+  refine S.rate_internal _ (D'.block 0 0 + u • x.cov) B d hd ?_ x (by positivity) ?_ ?_
   · rw [wdiag_block, wdiag_zero, add_right_comm (D.block _ _), HMat.add_block,
       add_zero, add_zero]
   · rw [lr, mul_div_cancel_left₀ _ ha.ne', S.center_aug_cov _ hu, hj,
       sub_self, zero_mul, zero_mul]
-  · rintro (i|j)
-    · rw [widths_add, widths_block, Pi.add_apply]
-      exact add_pos_of_pos_of_nonneg (S.widths_pos_of_pd hp i)
-        (mul_nonneg ha.le (HMat.diagonal_nonneg (smul_nonneg hu.le x.cov_nonneg) _))
-    · change 0 < (a:ℝ) * (D'.block 0 0 + u • x.cov).lr.diagonal j
-      rw [lr, hx, HMat.diagonal_smul]
-      have : (onesCol J).cov.diagonal j = 1 := by simp [HMat.diagonal, QMat.col_mul_row_apply]
-      rw [this, mul_one]
-      exact mul_pos ha hu
   · rw [mul_div_cancel_left₀ _ ha.ne']
     exact (aug_cov_nonneg x hu).trans
       ((HMat.block_le_block _).mpr ⟨le_add_of_nonneg_left hblock, le_rfl⟩)
@@ -226,7 +216,7 @@ theorem center_pivot (D : HMat I) (B : Edges I Packet)
   intro t ht
   have hd : HasDerivWithinAt V ((a * t⁻¹) * V t) (Set.Iic t) t := by
     unfold V
-    rw [← S.rate_pivot _ _ _ hx hj ht.1]
+    rw [← S.rate_pivot _ _ _ hj ht.1]
     exact S.deriv_center ..
   have pt : t^a ≠ 0 := pow_ne_zero _ ht.1.ne'
   have te : (a * t⁻¹) * V t * t^a - V t * (a * t^(a-1)) = 0 := by

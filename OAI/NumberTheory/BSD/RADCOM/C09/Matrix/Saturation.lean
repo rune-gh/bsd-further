@@ -222,7 +222,7 @@ theorem satGapRate_le
       ((S.tendsto_loss 0 D' x).sub (S.tendsto_loss 0 D x)))
     ?_
   filter_upwards [eventually_ge_atTop t] with T hT
-  have he := S.center_proj 0 D x i hs ht hT
+  have he := S.center_proj 0 D x i hs hT
   change S.center _ (D'.aug x _) - _
       ≤ _ + s * S.center ((0 : Edges {j // j ≠ i} Packet).aug 0) ((cutMat D i).aug (cutCol x i) _)
     at he
@@ -273,9 +273,8 @@ private theorem satGapRate_two
         ≤ widths a D j * (S.rate 0 D' x - S.rate 0 D x) := by
     refine le_of_tendsto_of_tendsto (tendsto_const_nhds.mul (S.tendsto_loss ..))
       (tendsto_const_nhds.mul ((S.tendsto_loss ..).sub (S.tendsto_loss ..))) ?_
-    -- positive widths eventually
-    filter_upwards [eventually_gt_atTop 0] with t ht
-    have g := S.center_three D (S.widths_pos_of_pd h) x i j hne hcov hs ht
+    filter_upwards with t
+    have g := S.center_three D (S.widths_pos_of_pd h) x i j hne hcov hs t
     change widths a D j * (S.center 0 (D'.aug x (t / a)) - _)
         ≤ (S.center 0 D' - _) * S.center 0 ((cutMat D i).aug (cutCol x i) (t / a))
       at g
