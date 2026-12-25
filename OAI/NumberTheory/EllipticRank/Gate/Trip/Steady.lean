@@ -71,5 +71,5 @@ lemma absorb [WAPI] [PrismAPI] (h : t.toTheater.House)
   let o : (t.clean r s).Band := ⟨horn t r,L₀_mem _ (show y t r ∈ s by simp [s])⟩
   let g : (t.clean r s).Gear := ⟨f,L₀_mem _ mf⟩
   let d := o.graph (fix a) (x.sing mx) - g.go (o.graph (fix a) (z.sing mz))
-  rw [(q.quality h.rolling).gate_rate]
+  rw [q.quality.gate_rate]
   exact (clean4 _ x z f n d.live).le.trans (o.absorb g (fixed a) _ _)

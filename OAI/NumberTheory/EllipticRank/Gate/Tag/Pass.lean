@@ -98,7 +98,7 @@ lemma print : A.Manuscript h.start (ceiling p) t.tagTrim
 lemma steady (C : t.Rolling) (hA : A.Initial) (top : p.Top) :
     p.x.Steady (t.I.dust^64) := by
   intro h
-  have k := p.step top C hA
+  have k := p.step top hA
   obtain ⟨q,m,c,e⟩ := A.publish h.start est le_rfl t.E_dbl (t.room_end k)
     (h.pair.live.map (t.stretch _)) (p.print h est)
   rw [h.sum_ht] at c

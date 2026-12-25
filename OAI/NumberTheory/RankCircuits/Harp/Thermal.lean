@@ -37,8 +37,7 @@ lemma samples (hg : g ≤ topS) (cap ε : topS.R)
   exact ⟨m,mm,q.2.2,by linarith only [p,t],(div_le_iff₀ ep).mp
     (by unfold a at t; linarith only [t])⟩
 
-lemma cooled (_hg : g ≤ topS)
-    {u b n : topS.R} (np : 0 ≤ n) (nm : g.Mod n.val)
+lemma cooled {u b n : topS.R} (np : 0 ≤ n) (nm : g.Mod n.val)
     (bound : ∀ ε : topS.R, 0 < ε → g.Mod ε.val⁻¹ →
       min u (b + 1) ≤ b + n * ε) :
     u ≤ₐ[g.v] b := by
@@ -81,7 +80,7 @@ theorem Heat.cool (h : z.Heat g X x r d)
   have := si.finite
   let n := topS.res (hcard I) * 2
   have hc : 0 ≤ (hcard I : ℝˢ) := by standardize; positivity
-  apply cooled h.top (n:=n) (by unfold n; rtrop [si.mod,h.top])
+  apply cooled (n:=n) (by unfold n; rtrop [si.mod,h.top])
     (by unfold n; rtrop [si.mod,h.top])
   intro ε ep em
   obtain ⟨m,mm,ne,m1,cb⟩ := samples h.top cap ε ep em cm cp

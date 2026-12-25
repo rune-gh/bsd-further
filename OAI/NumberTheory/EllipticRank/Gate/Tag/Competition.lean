@@ -79,7 +79,7 @@ lemma copy_top [WAPI] (h : p.Top) (C : t.Rolling) {s} (u : Shard.Lift r s) :
   gcongr
   exact p.x.copy_ht u
 
-lemma bound (h : p.Top) (_C : t.Rolling) (hA : A.Initial) :
+lemma bound (h : p.Top) (hA : A.Initial) :
     p.loss ≤ (t.N : ℝ)⁻¹ := by
   obtain ⟨s,x,m⟩ := hA
   apply (h (launch m)).trans
@@ -94,8 +94,8 @@ lemma bound (h : p.Top) (_C : t.Rolling) (hA : A.Initial) :
   dsimp
   linarith only [l,k,a,b]
 
-lemma step (h : p.Top) (C : t.Rolling) (hA : A.Initial) : p.b + t.eps^16 ≤ 1 := by
-  apply (add_le_add_left (p.pays.2.1.trans (p.bound h C hA)) _).trans
+lemma step (h : p.Top) (hA : A.Initial) : p.b + t.eps^16 ≤ 1 := by
+  apply (add_le_add_left (p.pays.2.1.trans (p.bound h hA)) _).trans
   gpay both t
 
 end Entry

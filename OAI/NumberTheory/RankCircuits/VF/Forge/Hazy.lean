@@ -39,7 +39,7 @@ theorem ndsq (a : X.Hazy g Y) (b : Z.Hazy g W) (x : X.Fits g) (z : Z.Fits g) (le
   rtrop [abs_nd_sub_pair X Y Z W,x.nd z]
 
 theorem round {s : Grain G} (hx : X.Within s.lo s.hi) (p : s.Pick)
-    {d} (f : s.Fine d) (t : g.Tiny d) (_le : g ≤ G) :
+    {d} (f : s.Fine d) (t : g.Tiny d) :
     X.Hazy g (X.round p) := by
   have m : G.Mod d := by trop
   obtain ⟨a,b⟩ := hx.round_bounds p f m

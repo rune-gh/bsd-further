@@ -38,6 +38,6 @@ public theorem audience
   obtain ⟨r, ⟨q⟩⟩ := Script.play house
   have m := q.meets house.rolling
   obtain ⟨b⟩ := (q.ready house m).bank
-  refine ⟨⟨r, q.cast, q.quality house.rolling, m, relax (inventory b) (fun _ _ quote => ?_)⟩⟩
+  refine ⟨⟨r, q.cast, q.quality, m, relax (inventory b) (fun _ _ quote => ?_)⟩⟩
   obtain ⟨_, song⟩ := q.chorus m quote
   exact ⟨q.price_readout m quote, song.voice house⟩

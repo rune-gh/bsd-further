@@ -50,7 +50,7 @@ lemma dg_via_stable {q : Scale} (lo : k.Ω < q) (hi : q ≤ z.G)
     (by simp; rtrop)
     (by rw [Bundle.d_top,Bundle.d_top]; rtrop only [k.body_vol hs hx])
     (fun U => by rtrop only [k.gap_degree hs hx U])
-    (fun y m r => by rtrop only [Sail.plus_ge k hs hx (stable y r) m])
+    (fun y m r => by rtrop only [Sail.plus_ge k hs (stable y r) m])
   rw [F.lift_sub _ _] at g
   change (z.slot s x k.base).dg F - (k.body s x).dg F ≤ₐ[_] _ at g
   have u : k.f.Mod (max ((k.body s x).dg F) 0 : z.G.R) :=

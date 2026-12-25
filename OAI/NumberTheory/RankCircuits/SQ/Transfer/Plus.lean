@@ -23,7 +23,7 @@ theorem plus_le (k : Setup z) {s : Slot} (hs : k.Sail s)
   xrtrop only [(hs.body_change roof).2,rents k s U,priced k s U,hs.read_lower hx ha]
 
 theorem plus_ge (k : Setup z) {s : Slot} (hs : k.Sail s)
-    {x} (_hx : k.f.Mod x) {U} (hu : z.Stable s k.Ω U)
+    {x} {U} (hu : z.Stable s k.Ω U)
     (ha : k.W.Mod ((z.slot s x k.base).d U)) :
     (z.slot s x k.base).d U ≤ₐ[k.f.v] (k.body s x).d U := by
   have roof := (hs.body_roof x U).mpr (by xtrop only [ha])

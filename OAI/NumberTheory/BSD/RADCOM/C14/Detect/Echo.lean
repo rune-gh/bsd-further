@@ -245,7 +245,7 @@ theorem project (n : v.Normal) (hh : 0 < h)
     (x : W.Regular A L) (c : W.BHost (A*B) C) (j : W.BHost B J)
     (supp : ((W.H A).proj L * (W.H B).id).map C ≤
       ((W.H A).quot L).full * J)
-    {β δ τ : ℝ} (_hb : 0 < β) (hd : 0 < δ) (_ht : 0 < τ)
+    {β δ τ : ℝ} (hd : 0 < δ)
     (tiny : τ < β/2) (tiny' : τ < δ*β/4)
     (gain : len L * W.r B + β * W.r (A*B) ≤ len C)
     (fee : W.fee h A L ≤ τ)

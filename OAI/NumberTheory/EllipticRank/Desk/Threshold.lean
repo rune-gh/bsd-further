@@ -102,7 +102,7 @@ lemma grid_span : (z.span h h' le).Grid z.lit.grid :=
   fun _ => ⟨(z.extend_radix h).strut _,(z.extend_radix h').strut _⟩
 
 private lemma loose {g a : View.mid.level.R} {t : ℝˢ} (ta : 0 ≤ t)
-    (_tb : t ≤ Slack 580000000) (ha : 1 ≤ a)
+    (ha : 1 ≤ a)
     (b : g ≤ 10 * (View.mid.level.res t) * a) :
     (g/a).val ≤ₐ[Slack 600000000] 50 * t := by
   have : g/a ≤ 10 * (View.mid.level.res t) := (div_le_iff₀ (by linarith)).mpr b
@@ -119,7 +119,7 @@ lemma mint (pos : 1 ≤ Y'.dim - Y.dim)
   · rtrop
   · refine ⟨_,z.saturated j, ?_⟩
     have t := z.mesh.target (z.client j)
-    exact loose (t := z.M.target (z.quote j)) (by trop) t.2 ha ((z.gain_carry h h' le j).mono
+    exact loose (t := z.M.target (z.quote j)) (by trop) ha ((z.gain_carry h h' le j).mono
       (((Carry.ofNat 10).mul (z.target_carry j)).mul a) (pay j))
 
 /-- Remaining PP obligations of validity. -/
