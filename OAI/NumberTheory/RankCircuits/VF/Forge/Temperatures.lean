@@ -57,7 +57,7 @@ theorem box_wheel (h : X.box amplitude) :
 theorem wheel_hazy (h : X.box amplitude) (p : (wheel z).Pick) :
     X.Hazy gust (X.round p) :=
   Flag.Hazy.round (box_wheel h) p (z.vf.mesh_spec (cap_live z)).fine
-    ((z.vf.pitch_spec (cap_live z)).2.1.mono (gust_g z).le) (gust_G z)
+    ((z.vf.pitch_spec (cap_live z)).2.1.mono (gust_g z).le)
 
 end mesh
 
@@ -70,7 +70,7 @@ theorem box_dial (h : X.box amplitude) : X.Within dial.lo dial.hi := by
 
 theorem dial_hazy (h : X.box amplitude) (p : dial.Pick) :
     X.Hazy mist (X.round p) :=
-  Flag.Hazy.round (box_dial h) p dial_mesh.fine (by trop) (by trop)
+  Flag.Hazy.round (box_dial h) p dial_mesh.fine (by trop)
 
 end dial
 

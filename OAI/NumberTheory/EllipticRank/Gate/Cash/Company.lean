@@ -44,14 +44,11 @@ lemma honors {d} (h : q.cast.Accept d) : q.supplier.honors d := by
     change (Fintype.card Empty : ℝ) ≤ _
     simp
 
-variable (C : t.Rolling)
-include C
-
 lemma mask_loss (u) : (q.m.set u).loss ≤ (t.N:ℝ)⁻¹ :=
-  (q.m.set u).bound (q.m.best u) C (q.m.home u)
+  (q.m.set u).bound (q.m.best u) (q.m.home u)
 
 lemma mask_cost (u) : (q.m.set u).x.ht ≤ (t.item u).h + (t.N:ℝ)⁻¹ :=
-  sub_le_iff_le_add'.mp ((q.m.set u).pays.2.2.1.trans (q.mask_loss C u))
+  sub_le_iff_le_add'.mp ((q.m.set u).pays.2.2.1.trans (q.mask_loss u))
 
 lemma quality : q.cast.Quality where
   fresh_rate := q.m.rate
@@ -60,8 +57,11 @@ lemma quality : q.cast.Quality where
   gate_cost _ := (t.twin_cost r)
   mask u := (q.m.set u).tuned
   mask_rate u :=
-    sub_le_iff_le_add'.mp ((q.m.set u).pays.2.2.2.trans (q.mask_loss C u))
-  mask_cost := q.mask_cost C
+    sub_le_iff_le_add'.mp ((q.m.set u).pays.2.2.2.trans (q.mask_loss u))
+  mask_cost := q.mask_cost
+
+variable (C : t.Rolling)
+include C
 
 lemma supply_rate (k) : (q.supplier k).e ≤ (t.I.M:ℝ)^4 := by
   apply (C.cap _).trans
@@ -74,7 +74,7 @@ lemma supply_rate (k) : (q.supplier k).e ≤ (t.I.M:ℝ)^4 := by
 
 lemma supply_cost : ∀ k, (q.supplier k).ht ≤ (t.I.M:ℝ)^4
   | .mark (.mask none) => q.m.cost.le.trans (by positivity)
-  | .mark (.mask (some u)) => (q.mask_cost C u).trans
+  | .mark (.mask (some u)) => (q.mask_cost u).trans
       ((add_le_add_left (t.item u).h_le _).trans (by gpay t))
   | .mark (.gate _) => (t.twin_cost r).le.trans (by positivity)
   | .win j => (q.m.scope j).winner_cost C _ (q.near j)
