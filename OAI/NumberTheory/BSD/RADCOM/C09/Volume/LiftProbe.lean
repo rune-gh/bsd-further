@@ -23,7 +23,7 @@ variable {G : QGroup} {a : ℕ} (S : Sky G a) [S.Laws]
 
 lemma center_proj {ι : Type} [Finite ι]
       (B : Edges ι Packet) (D : HMat ι) (x : QCol ι) (i : ι)
-      {s t T : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) (hT : t ≤ T) :
+      {s t T : ℝ} (hs : 0 ≤ s) (hT : t ≤ T) :
     let D' := D + wdiag a (atOne i s)
     let f : {r // r ≠ i} → ι := Subtype.val
     S.center (B.aug 0) (D'.aug x (T/a)) - S.center (B.aug 0) (D.aug x (T/a)) ≤
@@ -40,7 +40,7 @@ lemma center_proj {ι : Type} [Finite ι]
     ((h'.probe_vol hp T S B).sub (h.probe_vol hp T S B))
     ((((h'.vol S B).sub (h.vol S B)).const_mul (T-t)).add
       (((h.erase i).probe_vol (hp.erase i) t S (B.erase i)).const_mul s))
-    (fun n => Laws.projectTwo _ _ i (p n) hs ht hT)
+    (fun n => Laws.projectTwo _ _ i (p n) hs hT)
 
 lemma loss_aug {ι : Type} [Finite ι]
       (B : Edges ι Packet) (D : HMat ι) (x y : QCol ι)
@@ -70,7 +70,7 @@ lemma loss_aug {ι : Type} [Finite ι]
 lemma center_three {ι : Type} [Finite ι]
       (D : HMat ι) (hD : ∀ i, 0 < widths a D i)
       (x : QCol ι) (i j : ι) (hne : i ≠ j) (hcov : ∀ r, r = i ∨ r = j)
-      {s t : ℝ} (hs : 0 ≤ s) (ht : 0 < t) :
+      {s : ℝ} (hs : 0 ≤ s) (t : ℝ) :
     let D' := D + wdiag a (atOne i s)
     let f : {r // r ≠ i} → ι := Subtype.val
     widths a D j * (S.center 0 (D'.aug x (t/a)) - S.center 0 (D.aug x (t/a))) ≤
@@ -99,7 +99,7 @@ lemma center_three {ι : Type} [Finite ι]
     ((((h.shift_const d).probe hp t).vol0 S |>.sub ((h.probe hp t).vol0 S)).const_mul _)
     ((((hc'.shift_const d).vol0 S).sub (hc'.vol0 S)).mul
       ((((h.shift_zero hm).erase i).probe (hp.erase i) t).vol0 S))
-    (fun n => Laws.three _ _ hD i j hne hcov (p n) hs ht)
+    (fun n => Laws.three _ _ hD i j hne hcov (p n) hs t)
 
 end Sky
 end OAI.NumberTheory.BSD.RADCOM.C09

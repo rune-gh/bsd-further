@@ -128,7 +128,7 @@ class Laws (S : Sky G a) : Prop extends Basic S, Layered S where
   projectTwo
     {ι : Type} [Finite ι]
     (B : Edges ι Packet) (k : ι → ℝ) (x : ι) (p : ι → Packet)
-    {s t T : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) (hT : t ≤ T)
+    {s t T : ℝ} (hs : 0 ≤ s) (hT : t ≤ T)
     : S.v (B.aug p) (vaug (k + atOne x s) T) - S.v (B.aug p) (vaug k T)
       ≤ (T - t) * (S.v B (k + atOne x s) - S.v B k)
         + s * S.v ((B.erase x).aug (verase p x)) (vaug (verase k x) t)
@@ -158,7 +158,7 @@ class Laws (S : Sky G a) : Prop extends Basic S, Layered S where
     (k : ι → ℝ) (hk : ∀ i, 0 < k i)
     (x y : ι) (hne : x ≠ y) (hcover : ∀ i, i = x ∨ i = y)
     (p : ι → Packet)
-    {s T : ℝ} (hs : 0 ≤ s) (hT : 0 < T)
+    {s : ℝ} (hs : 0 ≤ s) (T : ℝ)
     : let k' := k + fun i => (p i).comass
       let k'' := verase (k + fun i => (B x i).mass) x
       k y * (S.v (B.aug p) (vaug (k + atOne x s) T) - S.v (B.aug p) (vaug k T))
@@ -166,7 +166,7 @@ class Laws (S : Sky G a) : Prop extends Basic S, Layered S where
   internal
     {ι κ : Type} [Fintype ι] [Fintype κ]
     (B : Edges (ι ⊕ κ) Packet)
-    (k : ι ⊕ κ → ℝ) (hk : ∀ i, 0 < k i)
+    (k : ι ⊕ κ → ℝ)
     (A : Edges ι Packet) (d : ι → ℝ) (hd : A.fee ≤ d)
     (p : ι ⊕ κ → Packet)
     {b t : ℝ} (hb : 0 ≤ b) (ht : b ≤ t)
