@@ -95,7 +95,7 @@ instance : Zero (Mix G I) := ⟨⟨0, by rw [HMeasure.mass_zero]; trop, inferIns
 instance : Add (Mix G I) :=
   ⟨fun μ ν => ⟨μ.raw + ν.raw, by rw [HMeasure.mass_add]; exact μ.modest.add ν.modest, inferInstance⟩⟩
 
-theorem zero_eval {f : I → G.R} (_hf : Legal f) : eval 0 f = 0 := by
+theorem zero_eval {f : I → G.R} : eval 0 f = 0 := by
   have e := reval_approx_on (0 : Mix G I).raw (f := f) (g := fun _ => 0)
     (by legal) (by
       change ∀ i ∈ HMeasure.supp (0 : HMeasure I), _

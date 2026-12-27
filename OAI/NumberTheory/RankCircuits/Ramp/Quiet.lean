@@ -40,7 +40,7 @@ theorem cost_price_buffer (E : EC.Env) (r : Row) (t s : ℝˢ) (c : Col) :
       = markSD s ^ 2 * expU 9 := by
   rw [price,div_mul_cancel₀ _ (by trop),rowSD_buffer]
 
-private theorem square_close {n : ℕˢ} {σ : ℝˢ} (small : σ ≺ₐ[hushS.v] (n:ℝˢ)) (_p : 0 < σ)
+private theorem square_close {n : ℕˢ} {σ : ℝˢ} (small : σ ≺ₐ[hushS.v] (n:ℝˢ))
     {v w : HZMod n} {e : ℝˢ} (h : Wrap (w-v) e) (tiny : e ≺ₐ[hushS.v] σ)
     (b : center v ≼ₐ[hushS.v] σ ∨ center w ≼ₐ[hushS.v] σ) :
     (center w/σ)^2 =ₐ[hushS.v] (center v/σ)^2 := by
@@ -63,7 +63,7 @@ variable (E : EC.Env) (r : Row) (a : Arm E (rowLevel r)) (F : Shape)
 @[internal] def jointHeat (t s : ℝˢ) (x : Packet E) (y : Joint E r) : ℝˢ :=
   markCost E F s x (ifst y) + rowCost E r a t s x (isnd y)
 
-private theorem pair_close {n : ℕˢ} {σ : ℝˢ} (small : σ ≺ₐ[hushS.v] (n:ℝˢ)) (p : 0 < σ)
+private theorem pair_close {n : ℕˢ} {σ : ℝˢ} (small : σ ≺ₐ[hushS.v] (n:ℝˢ))
     {v w : Pair n} {d : ℝˢ} {z : Pair n} {M : ℝˢ}
     (h : Wrap (ifst w - ifst v) (d*center (ifst z)) ∧
       Wrap (isnd w - isnd v) (d*center (isnd z)))
@@ -72,8 +72,8 @@ private theorem pair_close {n : ℕˢ} {σ : ℝˢ} (small : σ ≺ₐ[hushS.v] 
     pairCost σ w =ₐ[hushS.v] pairCost σ v := by
   unfold radius at tiny
   unfold pairCost at *
-  have k := square_close small p h.1 (by trop) (by trop)
-  have l := square_close small p h.2 (by trop) (by trop)
+  have k := square_close small h.1 (by trop) (by trop)
+  have l := square_close small h.2 (by trop) (by trop)
   trop only [k,l]
 
 theorem quiet_errand
@@ -103,6 +103,6 @@ theorem quiet_errand
   have rb : min (rowCost E r a t s x (isnd y)) (rowCost E r a t s x' (isnd y')) ≤ M := by
     cash only [b,p]
   exact pair_close (σ := rowSD E r t s) (by trop only [rowSD_window E r ht lo hi])
-    (by trop) (errand E r a c z s x y) tiny m rb
+    (errand E r a c z s x y) tiny m rb
 
 end OAI.NumberTheory.RankCircuits.Ramp

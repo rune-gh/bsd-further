@@ -190,7 +190,7 @@ theorem capacity_completion
 /-! ## Curves -/
 
 theorem tframe_curve
-    {ι : Type} {I C : HMat ι} (_h : I.IsCost C) (r : C.mat.rank + 1 = I.mat.rank)
+    {ι : Type} {I C : HMat ι} (r : C.mat.rank + 1 = I.mat.rank)
     {x : QCol ι} (hx : C.mat * x = 0) (hi : 0 < I.quad x)
     : I.IsTFrame C x := by
   exact ⟨by rw [← r]; simp, by rw [pull_col, posDef_scalar]; exact hi, hx⟩
@@ -213,14 +213,14 @@ theorem capacity_curve
     (h : I.IsCost C) (r : C.mat.rank + 1 = I.mat.rank) (hw : W.mat.RowLE I.mat)
     {x : QCol ι} (hx : C.mat * x = 0) (hi : 0 < I.quad x)
     : I.capacity C W = I.capacity C I * max (W.quad x) 0 / I.quad x := by
-  rw [capacity_tframe h hw (tframe_curve h r hx hi), pull_col, pull_col, detP_scalar, detP_scalar,
+  rw [capacity_tframe h hw (tframe_curve r hx hi), pull_col, pull_col, detP_scalar, detP_scalar,
     max_eq_left hi.le]
 
 theorem capacity_curve_supported
     {ι : Type} {I C : HMat ι} (h : I.IsCost C) (r : C.mat.rank + 1 = I.mat.rank) (W : HMat ι)
     {x : QCol ι} (hx : C.mat * x = 0) (hi : 0 < I.quad x) (hs : x.ColLE I.mat)
     : I.capacity C W = I.capacity C I * max (W.quad x) 0 / I.quad x := by
-  rw [capacity_tframe_supported h W (tframe_curve h r hx hi) hs, pull_col, pull_col, detP_scalar,
+  rw [capacity_tframe_supported h W (tframe_curve r hx hi) hs, pull_col, pull_col, detP_scalar,
     detP_scalar, max_eq_left hi.le]
 
 theorem inv_col {x : QCol ι} (hw : (W.pull x).PosDef) : (W.pull x)⁻¹ = scalar (W.quad x)⁻¹ := by
@@ -233,7 +233,7 @@ theorem pull_tinv_curve
     {x : QCol ι} (hx : C.mat * x = 0) (hi : 0 < I.quad x)
     {κ : Type} {B : QMat ι κ} (hb : B.ColLE I.mat)
     : (I.tinv C W).pull B = (W.quad x)⁻¹ • (x.adj * B).sq := by
-  have hf := tframe_curve h r hx hi
+  have hf := tframe_curve r hx hi
   rw [pull_tinv_tframe h hw hp hf hb, inv_col ((pos_iff h hw hf).mp hp), scalar_pull]
 
 theorem tle_curve
@@ -241,6 +241,6 @@ theorem tle_curve
     (hw : W.mat.RowLE I.mat) (hz : Z.mat.RowLE I.mat)
     {x : QCol ι} (hx : C.mat * x = 0) (hi : 0 < I.quad x)
     : C.TLe W Z ↔ W.quad x ≤ Z.quad x := by
-  rw [tle_iff h hw hz (tframe_curve h r hx hi), pull_col, pull_col, scalar_le]
+  rw [tle_iff h hw hz (tframe_curve r hx hi), pull_col, pull_col, scalar_le]
 
 end OAI.NumberTheory.BSD.RADCOM.HMat.RegionProof
